@@ -1,0 +1,42 @@
+﻿using HireFlow.Models;
+
+namespace HireFlow.Repositories;
+
+public interface IUserRepository : IRepository<User>
+{
+    Task<User?> GetByEmailAsync(string email);
+    Task<bool> EmailExistsAsync(string email);
+}
+
+public interface IJobPostingRepository : IRepository<JobPosting>
+{
+    Task<IEnumerable<JobPosting>> GetActiveJobsAsync();
+    Task<IEnumerable<JobPosting>> GetJobsByStatusAsync(JobPostingStatus status);
+}
+
+public interface ICandidateRepository : IRepository<Candidate>
+{
+    Task<Candidate?> GetByEmailAsync(string email);
+    Task<IEnumerable<Candidate>> SearchBySkillsAsync(List<string> skills);
+}
+
+public interface IApplicationRepository : IRepository<Application>
+{
+    Task<IEnumerable<Application>> GetByJobPostingIdAsync(string jobPostingId);
+    Task<IEnumerable<Application>> GetByCandidateIdAsync(string candidateId);
+    Task<IEnumerable<Application>> GetByStatusAsync(ApplicationStatus status);
+}
+
+public interface IInterviewRepository : IRepository<Interview>
+{
+    Task<IEnumerable<Interview>> GetByApplicationIdAsync(string applicationId);
+    Task<IEnumerable<Interview>> GetUpcomingInterviewsAsync();
+    Task<IEnumerable<Interview>> GetInterviewsByInterviewerAsync(string interviewerId);
+}
+
+public interface IOfferRepository : IRepository<Offer>
+{
+    Task<Offer?> GetByApplicationIdAsync(string applicationId);
+    Task<IEnumerable<Offer>> GetByStatusAsync(OfferStatus status);
+    Task<IEnumerable<Offer>> GetPendingApprovalsAsync();
+}

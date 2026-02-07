@@ -1,0 +1,180 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "HireFlow - Система управління рекрутингом";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-3 mb-3">
+            <i class="bi bi-briefcase"></i> HireFlow
+        </h1>
+        <p class="lead">Автоматизація бізнес-процесів рекрутингу</p>
+        <p class="text-muted">Централізована система управління вакансіями з workflow погодження та real-time аналітикою</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Оберіть роль для входу</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <!-- Recruiter Card -->
+                        <div class="col-md-6">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="bi bi-person-badge" style="font-size: 4rem; color: #0d6efd;"></i>
+                                    </div>
+                                    <h3>Рекрутер</h3>
+                                    <p class="text-muted">Створення та управління вакансіями</p>
+                                    <ul class="list-unstyled text-start">
+                                        <li><i class="bi bi-check-circle text-success"></i> Створення нових вакансій</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Редагування чернеток</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Відправка на погодження</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Публікація на job boards</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Моніторинг кандидатів</li>
+                                    </ul>
+                                    <a href="/Recruiter/Dashboard" class="btn btn-primary btn-lg w-100 mt-3">
+                                        <i class="bi bi-box-arrow-in-right"></i> Увійти як Рекрутер
+                                    </a>
+                                    <small class="text-muted d-block mt-2">Olena Ivanenko</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hiring Manager Card -->
+                        <div class="col-md-6">
+                            <div class="card h-100 border-success">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="bi bi-person-check" style="font-size: 4rem; color: #198754;"></i>
+                                    </div>
+                                    <h3>Hiring Manager</h3>
+                                    <p class="text-muted">Погодження та контроль вакансій</p>
+                                    <ul class="list-unstyled text-start">
+                                        <li><i class="bi bi-check-circle text-success"></i> Перегляд запитів на вакансії</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Погодження/відхилення</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Запит на доопрацювання</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Моніторинг прогресу</li>
+                                        <li><i class="bi bi-check-circle text-success"></i> Аналітика та метрики</li>
+                                    </ul>
+                                    <a href="/HiringManager/Dashboard" class="btn btn-success btn-lg w-100 mt-3">
+                                        <i class="bi bi-box-arrow-in-right"></i> Увійти як Hiring Manager
+                                    </a>
+                                    <small class="text-muted d-block mt-2">Andriy Petrenko</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h3 class="text-center mb-4">Ключові можливості системи</h3>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-lightning-charge" style="font-size: 3rem; color: #ffc107;"></i>
+                    <h5 class="mt-3">Автоматизація Workflow</h5>
+                    <p class="text-muted">Автоматичне погодження з кнопками Approve/Reject замість email-листування</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-graph-up-arrow" style="font-size: 3rem; color: #0dcaf0;"></i>
+                    <h5 class="mt-3">Real-time Dashboard</h5>
+                    <p class="text-muted">Автоматичний розрахунок метрик замість ручного Excel</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-clock-history" style="font-size: 3rem; color: #6c757d;"></i>
+                    <h5 class="mt-3">Audit Log</h5>
+                    <p class="text-muted">Повна історія змін та коментарів без втрати контексту</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workflow Diagram -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="bi bi-diagram-3"></i> Workflow процесу погодження вакансії</h5>
+                </div>
+                <div class="card-body">
+                    <div class="workflow-diagram text-center">
+                        <div class="workflow-step">
+                            <span class="badge bg-secondary">1. Draft</span>
+                            <p>Рекрутер створює вакансію</p>
+                            ↓
+                        </div>
+                        <div class="workflow-step">
+                            <span class="badge bg-warning text-dark">2. Pending Approval</span>
+                            <p>Відправка на погодження HM</p>
+                            ↓
+                        </div>
+                        <div class="workflow-decision">
+                            <span class="badge bg-info">3. Review</span>
+                            <p>Hiring Manager приймає рішення</p>
+                            <div class="d-flex justify-content-center gap-3 mt-2">
+                                <div>
+                                    ← <span class="badge bg-danger">Reject</span>
+                                    <p><small>Скасування</small></p>
+                                </div>
+                                <div>
+                                    ← <span class="badge bg-warning">Needs Revision</span>
+                                    <p><small>На доопрацювання</small></p>
+                                </div>
+                                <div>
+                                    → <span class="badge bg-success">Approve</span>
+                                    <p><small>Погодження</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <span class="badge bg-success">4. Open</span>
+                            <p>Публікація на job boards</p>
+                            ↓
+                        </div>
+                        <div class="workflow-step">
+                            <span class="badge bg-dark">5. Closed</span>
+                            <p>Hired / Cancelled / On Hold</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .workflow-diagram {
+            padding: 20px;
+        }
+        .workflow-step {
+            margin: 20px 0;
+        }
+        .workflow-decision {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+    </style>
+}

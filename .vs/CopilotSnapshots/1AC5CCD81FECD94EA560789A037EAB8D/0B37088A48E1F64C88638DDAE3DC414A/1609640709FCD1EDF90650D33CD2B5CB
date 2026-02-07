@@ -1,0 +1,29 @@
+﻿using MongoDB.Driver;
+using HireFlow.Configuration;
+using Microsoft.Extensions.Options;
+
+namespace HireFlow.Data;
+
+public class MongoDbContext
+{
+    private readonly IMongoDatabase _database;
+
+    public MongoDbContext(IOptions<MongoDbSettings> settings)
+    {
+        var client = new MongoClient(settings.Value.ConnectionString);
+        _database = client.GetDatabase(settings.Value.DatabaseName);
+    }
+
+    public IMongoCollection<T> GetCollection<T>(string name)
+    {
+        return _database.GetCollection<T>(name);
+    }
+
+    // Collections
+    public IMongoCollection<Models.User> Users => GetCollection<Models.User>("users");
+    public IMongoCollection<Models.JobPosting> JobPostings => GetCollection<Models.JobPosting>("jobPostings");
+    public IMongoCollection<Models.Candidate> Candidates => GetCollection<Models.Candidate>("candidates");
+    public IMongoCollection<Models.Application> Applications => GetCollection<Models.Application>("applications");
+    public IMongoCollection<Models.Interview> Interviews => GetCollection<Models.Interview>("interviews");
+    public IMongoCollection<Models.Offer> Offers => GetCollection<Models.Offer>("offers");
+}

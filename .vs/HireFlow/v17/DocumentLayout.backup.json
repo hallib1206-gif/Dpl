@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8D9C9B5E-1F3A-4B2E-9C5D-6E7F8A9B0C1D}|src\\HireFlow\\HireFlow.csproj|c:\\users\\base\\source\\repos\\hallib1206-gif\\dpl\\src\\hireflow\\pages\\jobpostings\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8D9C9B5E-1F3A-4B2E-9C5D-6E7F8A9B0C1D}|src\\HireFlow\\HireFlow.csproj|solutionrelative:src\\hireflow\\pages\\jobpostings\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:35:39.479Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

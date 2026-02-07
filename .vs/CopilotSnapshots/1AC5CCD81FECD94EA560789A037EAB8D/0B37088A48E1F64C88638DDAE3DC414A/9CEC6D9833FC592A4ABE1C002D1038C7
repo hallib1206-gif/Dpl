@@ -1,0 +1,121 @@
+﻿using HireFlow.Data;
+using HireFlow.Models;
+using MongoDB.Driver;
+
+namespace HireFlow.Repositories;
+
+public class UserRepository : Repository<User>, IUserRepository
+{
+    private readonly IMongoCollection<User> _users;
+
+    public UserRepository(MongoDbContext context) : base(context, "users")
+    {
+        _users = context.Users;
+    }
+
+    public async Task<User?> GetByEmailAsync(string email)
+    {
+        return await _users.Find(u => u.Email == email).FirstOrDefaultAsync();
+    }
+
+    public async Task<bool> EmailExistsAsync(string email)
+    {
+        var count = await _users.CountDocumentsAsync(u => u.Email == email);
+        return count > 0;
+    }
+}
+
+public class JobPostingRepository : Repository<JobPosting>, IJobPostingRepository
+{
+    private readonly IMongoCollection<JobPosting> _jobPostings;
+
+    public JobPostingRepository(MongoDbContext context) : base(context, "jobPostings")
+    {
+        _jobPostings = context.JobPostings;
+    }
+
+    public async Task<IEnumerable<JobPosting>> GetActiveJobsAsync()
+    {
+        return await _jobPostings.Find(j => j.Status == JobPostingStatus.Active).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobPosting>> GetJobsByStatusAsync(JobPostingStatus status)
+    {
+        return await _jobPostings.Find(j => j.Status == status).ToListAsync();
+    }
+}
+
+public class CandidateRepository : Repository<Candidate>, ICandidateRepository
+{
+    private readonly IMongoCollection<Candidate> _candidates;
+
+    public CandidateRepository(MongoDbContext context) : base(context, "candidates")
+    {
+        _candidates = context.Candidates;
+    }
+
+    public async Task<Candidate?> GetByEmailAsync(string email)
+    {
+        return await _candidates.Find(c => c.Email == email).FirstOrDefaultAsync();
+    }
+
+    public async Task<IEnumerable<Candidate>> SearchBySkillsAsync(List<string> skills)
+    {
+        var filter = Builders<Candidate>.Filter.AnyIn(c => c.Skills, skills);
+        return await _candidates.Find(filter).ToListAsync();
+    }
+}
+
+public class ApplicationRepository : Repository<Application>, IApplicationRepository
+{
+    private readonly IMongoCollection<Application> _applications;
+
+    public ApplicationRepository(MongoDbContext context) : base(context, "applications")
+    {
+        _applications = context.Applications;
+    }
+
+    public async Task<IEnumerable<Application>> GetByJobPostingIdAsync(string jobPostingId)
+    {
+        return await _applications.Find(a => a.JobPostingId == jobPostingId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Application>> GetByCandidateIdAsync(string candidateId)
+    {
+        return await _applications.Find(a => a.CandidateId == candidateId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Application>> GetByStatusAsync(ApplicationStatus status)
+    {
+        return await _applications.Find(a => a.Status == status).ToListAsync();
+    }
+}
+
+public class InterviewRepository : Repository<Interview>, IInterviewRepository
+{
+    private readonly IMongoCollection<Interview> _interviews;
+
+    public InterviewRepository(MongoDbContext context) : base(context, "interviews")
+    {
+        _interviews = context.Interviews;
+    }
+
+    public async Task<IEnumerable<Interview>> GetByApplicationIdAsync(string applicationId)
+    {
+        return await _interviews.Find(i => i.ApplicationId == applicationId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Interview>> GetUpcomingInterviewsAsync()
+    {
+        var now = DateTime.UtcNow;
+        return await _interviews.Find(i => 
+            i.ScheduledDate > now && 
+            i.Status == InterviewStatus.Scheduled
+        ).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Interview>> GetInterviewsByInterviewerAsync(string interviewerId)
+    {
+        return await _interviews.Find(i => i.InterviewerIds.Contains(interviewerId)).ToListAsync();
+    }
+}

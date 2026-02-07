@@ -1,0 +1,204 @@
+﻿namespace HireFlow.DTOs;
+
+// Auth DTOs
+public record LoginRequest(string Email, string Password);
+public record RegisterRequest(
+    string Email, 
+    string Password, 
+    string FirstName, 
+    string LastName, 
+    string? PhoneNumber = null,
+    string? Company = null
+);
+public record AuthResponse(string Token, UserDto User);
+
+// User DTOs
+public record UserDto(
+    string Id,
+    string Email,
+    string FirstName,
+    string LastName,
+    string Role,
+    bool IsActive,
+    string? PhoneNumber,
+    string? Company
+);
+
+public record CreateUserRequest(
+    string Email,
+    string Password,
+    string FirstName,
+    string LastName,
+    string Role,
+    string? PhoneNumber = null,
+    string? Company = null
+);
+
+public record UpdateUserRequest(
+    string FirstName,
+    string LastName,
+    string? PhoneNumber,
+    string? Company,
+    bool IsActive
+);
+
+// Job Posting DTOs
+public record JobPostingDto(
+    string Id,
+    string Title,
+    string Description,
+    List<string> Requirements,
+    List<string> Responsibilities,
+    string Department,
+    string Location,
+    string EmploymentType,
+    string ExperienceLevel,
+    decimal? SalaryMin,
+    decimal? SalaryMax,
+    string Currency,
+    string Status,
+    DateTime CreatedAt,
+    List<string> Skills
+);
+
+public record CreateJobPostingRequest(
+    string Title,
+    string Description,
+    List<string> Requirements,
+    List<string> Responsibilities,
+    string Department,
+    string Location,
+    string EmploymentType,
+    string ExperienceLevel,
+    decimal? SalaryMin,
+    decimal? SalaryMax,
+    string Currency,
+    List<string> Skills,
+    DateTime? Deadline
+);
+
+// Candidate DTOs
+public record CandidateDto(
+    string Id,
+    string FirstName,
+    string LastName,
+    string Email,
+    string PhoneNumber,
+    List<string> Skills,
+    int ExperienceYears,
+    string? CurrentPosition,
+    string? CurrentCompany,
+    string? Location
+);
+
+public record CreateCandidateRequest(
+    string FirstName,
+    string LastName,
+    string Email,
+    string PhoneNumber,
+    List<string> Skills,
+    int ExperienceYears,
+    string? CurrentPosition,
+    string? CurrentCompany,
+    string? Location,
+    string? LinkedInUrl,
+    string? PortfolioUrl
+);
+
+// Application DTOs
+public record ApplicationDto(
+    string Id,
+    string CandidateId,
+    string JobPostingId,
+    string Status,
+    string CurrentStage,
+    int? Rating,
+    DateTime AppliedDate
+);
+
+public record CreateApplicationRequest(
+    string CandidateId,
+    string JobPostingId,
+    string? CoverLetter,
+    string? ResumeUrl
+);
+
+public record AddApplicationNoteRequest(
+    string Note,
+    string AddedBy
+);
+
+// Interview DTOs
+public record InterviewDto(
+    string Id,
+    string ApplicationId,
+    string CandidateId,
+    string JobPostingId,
+    DateTime ScheduledDate,
+    int DurationMinutes,
+    string Type,
+    string Mode,
+    string Status,
+    List<string> InterviewerIds
+);
+
+public record CreateInterviewRequest(
+    string ApplicationId,
+    string CandidateId,
+    string JobPostingId,
+    DateTime ScheduledDate,
+    int DurationMinutes,
+    string Type,
+    string Mode,
+    string? Location,
+    string? MeetingLink,
+    List<string> InterviewerIds
+);
+
+public record AddInterviewFeedbackRequest(
+    string InterviewerId,
+    int Rating,
+    string? Comments,
+    List<string> Strengths,
+    List<string> Weaknesses,
+    string Recommendation
+);
+
+// Offer DTOs
+public record OfferDto(
+    string Id,
+    string ApplicationId,
+    string CandidateId,
+    string JobPostingId,
+    decimal Salary,
+    string Currency,
+    DateTime? StartDate,
+    List<string> Benefits,
+    string Status,
+    DateTime? ExpiryDate
+);
+
+public record CreateOfferRequest(
+    string ApplicationId,
+    string CandidateId,
+    string JobPostingId,
+    decimal Salary,
+    string Currency,
+    DateTime? StartDate,
+    List<string> Benefits,
+    string? WorkingHours,
+    int? VacationDays,
+    int? ProbationPeriodMonths,
+    DateTime? ExpiryDate,
+    string? Notes
+);
+
+public record AddOfferApprovalRequest(
+    string ApproverId,
+    string Status,
+    string? Comments
+);
+
+public record RejectOfferRequest(
+    string Reason
+);

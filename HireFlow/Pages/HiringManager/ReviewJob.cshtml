@@ -1,0 +1,249 @@
+@page
+@model HireFlow.Pages.HiringManager.ReviewJobModel
+@{
+    ViewData["Title"] = "Розгляд вакансії";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">
+                <i class="bi bi-clipboard-check"></i> Розгляд вакансії
+            </h1>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/HiringManager/Dashboard">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Розгляд вакансії #@Model.Job.Id</li>
+                </ol>
+            </nav>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="bi bi-exclamation-triangle"></i> @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Основна інформація про вакансію -->
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">@Model.Job.Title</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>Відділ:</strong> @Model.Job.Department</p>
+                            <p><strong>Локація:</strong> @Model.Job.Location</p>
+                            <p><strong>Тип зайнятості:</strong> @Model.Job.EmploymentType</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Пріоритет:</strong> 
+                                @switch (Model.Job.Priority)
+                                {
+                                    case JobPriority.Critical:
+                                        <span class="badge bg-danger">Критична</span>
+                                        break;
+                                    case JobPriority.High:
+                                        <span class="badge bg-warning text-dark">Висока</span>
+                                        break;
+                                    case JobPriority.Medium:
+                                        <span class="badge bg-info">Середня</span>
+                                        break;
+                                    case JobPriority.Low:
+                                        <span class="badge bg-secondary">Низька</span>
+                                        break;
+                                }
+                            </p>
+                            <p><strong>Рекрутер:</strong> @Model.Job.Recruiter?.FullName</p>
+                            <p><strong>Створено:</strong> @Model.Job.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+                        </div>
+                    </div>
+
+                    @if (Model.Job.SalaryMin.HasValue || Model.Job.SalaryMax.HasValue)
+                    {
+                        <div class="alert alert-light">
+                            <strong>Зарплатна вилка:</strong> 
+                            @if (Model.Job.SalaryMin.HasValue && Model.Job.SalaryMax.HasValue)
+                            {
+                                <span>@Model.Job.SalaryMin.Value.ToString("N0") - @Model.Job.SalaryMax.Value.ToString("N0") @Model.Job.SalaryCurrency</span>
+                            }
+                            else if (Model.Job.SalaryMin.HasValue)
+                            {
+                                <span>від @Model.Job.SalaryMin.Value.ToString("N0") @Model.Job.SalaryCurrency</span>
+                            }
+                            else if (Model.Job.SalaryMax.HasValue)
+                            {
+                                <span>до @Model.Job.SalaryMax.Value.ToString("N0") @Model.Job.SalaryCurrency</span>
+                            }
+                        </div>
+                    }
+
+                    <hr />
+
+                    <h5 class="mb-3">Опис обов'язків</h5>
+                    <div class="mb-4">
+                        <p style="white-space: pre-wrap;">@Model.Job.Description</p>
+                    </div>
+
+                    <h5 class="mb-3">Вимоги до кандидата</h5>
+                    <div class="mb-4">
+                        <p style="white-space: pre-wrap;">@Model.Job.Requirements</p>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Job.TechnicalStack))
+                    {
+                        <h5 class="mb-3">Технічний стек</h5>
+                        <div class="mb-3">
+                            @foreach (var tech in Model.Job.TechnicalStack.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                            {
+                                <span class="badge bg-secondary me-1 mb-1">@tech.Trim()</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Форма рішення -->
+            @if (Model.Job.Status == JobStatus.PendingApproval)
+            {
+                <div class="card border-warning">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">
+                            <i class="bi bi-clipboard-check"></i> Прийняти рішення
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="comment" class="form-label">Коментар (опціонально для погодження, обов'язково для відхилення/доопрацювання)</label>
+                                <textarea class="form-control" id="comment" name="comment" rows="4" 
+                                          placeholder="Ваш коментар або рекомендації..."></textarea>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" asp-page-handler="Approve" class="btn btn-success btn-lg">
+                                    <i class="bi bi-check-circle"></i> Погодити та опублікувати
+                                </button>
+                                
+                                <button type="submit" asp-page-handler="RequestRevision" class="btn btn-warning btn-lg">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Повернути на доопрацювання
+                                </button>
+                                
+                                <button type="submit" asp-page-handler="Reject" class="btn btn-danger btn-lg"
+                                        onclick="return confirm('Ви впевнені, що хочете відхилити цю вакансію?')">
+                                    <i class="bi bi-x-circle"></i> Відхилити
+                                </button>
+                            </div>
+
+                            <input type="hidden" name="id" value="@Model.Job.Id" />
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Бічна панель -->
+        <div class="col-md-4">
+            <!-- Історія змін -->
+            @if (Model.Job.AuditLogs.Any())
+            {
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-clock-history"></i> Історія змін
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            @foreach (var log in Model.Job.AuditLogs.OrderByDescending(l => l.CreatedAt))
+                            {
+                                <div class="timeline-item mb-3">
+                                    <div class="d-flex justify-content-between">
+                                        <strong>@log.Action</strong>
+                                        <small class="text-muted">@log.CreatedAt.ToString("dd.MM HH:mm")</small>
+                                    </div>
+                                    <p class="mb-0"><small>@log.Description</small></p>
+                                    @if (!string.IsNullOrWhiteSpace(log.Comment))
+                                    {
+                                        <p class="mb-0 text-muted"><small><em>@log.Comment</em></small></p>
+                                    }
+                                    <hr class="my-2" />
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Інформація про статус -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Статус вакансії</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Поточний статус:</strong></p>
+                    <h4>
+                        @switch (Model.Job.Status)
+                        {
+                            case JobStatus.PendingApproval:
+                                <span class="badge bg-warning text-dark">Очікує погодження</span>
+                                break;
+                            case JobStatus.Open:
+                                <span class="badge bg-success">Відкрита</span>
+                                break;
+                            case JobStatus.Cancelled:
+                                <span class="badge bg-danger">Скасована</span>
+                                break;
+                            default:
+                                <span class="badge bg-secondary">@Model.Job.Status</span>
+                                break;
+                        }
+                    </h4>
+                    
+                    @if (Model.Job.Status == JobStatus.PendingApproval)
+                    {
+                        <div class="alert alert-warning mt-3">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Ця вакансія очікує вашого рішення
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <a href="/HiringManager/Dashboard" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Повернутися до Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .timeline {
+            position: relative;
+        }
+        .timeline-item {
+            padding-left: 15px;
+            border-left: 2px solid #dee2e6;
+        }
+    </style>
+}

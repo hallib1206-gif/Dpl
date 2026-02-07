@@ -1,0 +1,154 @@
+@page
+@model HireFlow.Pages.Recruiter.CreateJobModel
+@{
+    ViewData["Title"] = "Створити вакансію";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">
+                <i class="bi bi-plus-circle"></i> Створити нову вакансію
+            </h1>
+            
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/Recruiter/Dashboard">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Створити вакансію</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <h5 class="mb-3">Основна інформація</h5>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label asp-for="Job.Title" class="form-label">Назва посади *</label>
+                                <input asp-for="Job.Title" class="form-control" placeholder="наприклад: Senior .NET Developer" required />
+                                <span asp-validation-for="Job.Title" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label asp-for="Job.Priority" class="form-label">Пріоритет *</label>
+                                <select asp-for="Job.Priority" asp-items="Model.Priorities" class="form-select" required></select>
+                                <span asp-validation-for="Job.Priority" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Job.Department" class="form-label">Відділ *</label>
+                                <input asp-for="Job.Department" class="form-control" placeholder="наприклад: Engineering" required />
+                                <span asp-validation-for="Job.Department" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label asp-for="Job.HiringManagerId" class="form-label">Hiring Manager *</label>
+                                <select asp-for="Job.HiringManagerId" asp-items="Model.HiringManagers" class="form-select" required>
+                                    <option value="">-- Оберіть Hiring Manager --</option>
+                                </select>
+                                <span asp-validation-for="Job.HiringManagerId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label asp-for="Job.Location" class="form-label">Локація *</label>
+                                <input asp-for="Job.Location" class="form-control" placeholder="наприклад: Київ / Remote" required />
+                                <span asp-validation-for="Job.Location" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label asp-for="Job.EmploymentType" class="form-label">Тип зайнятості *</label>
+                                <select asp-for="Job.EmploymentType" asp-items="Model.EmploymentTypes" class="form-select" required></select>
+                                <span asp-validation-for="Job.EmploymentType" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <h5 class="mb-3">Опис вакансії</h5>
+
+                        <div class="mb-3">
+                            <label asp-for="Job.Description" class="form-label">Опис обов'язків *</label>
+                            <textarea asp-for="Job.Description" class="form-control" rows="5" 
+                                      placeholder="Опишіть основні обов'язки та відповідальність..." required></textarea>
+                            <span asp-validation-for="Job.Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Job.Requirements" class="form-label">Вимоги до кандидата *</label>
+                            <textarea asp-for="Job.Requirements" class="form-control" rows="5" 
+                                      placeholder="Опишіть необхідні навички, досвід, освіту..." required></textarea>
+                            <span asp-validation-for="Job.Requirements" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Job.TechnicalStack" class="form-label">Технічний стек</label>
+                            <input asp-for="Job.TechnicalStack" class="form-control" 
+                                   placeholder="наприклад: C#, .NET 8, ASP.NET Core, SQL Server, Azure" />
+                            <span asp-validation-for="Job.TechnicalStack" class="text-danger"></span>
+                            <small class="form-text text-muted">Розділяйте технології комами</small>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <h5 class="mb-3">Компенсація</h5>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="Job.SalaryMin" class="form-label">Мінімальна зарплата</label>
+                                <input asp-for="Job.SalaryMin" type="number" class="form-control" placeholder="30000" />
+                                <span asp-validation-for="Job.SalaryMin" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label asp-for="Job.SalaryMax" class="form-label">Максимальна зарплата</label>
+                                <input asp-for="Job.SalaryMax" type="number" class="form-control" placeholder="50000" />
+                                <span asp-validation-for="Job.SalaryMax" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label asp-for="Job.SalaryCurrency" class="form-label">Валюта</label>
+                                <select asp-for="Job.SalaryCurrency" class="form-select">
+                                    <option value="UAH" selected>UAH (Гривня)</option>
+                                    <option value="USD">USD (Долар)</option>
+                                    <option value="EUR">EUR (Євро)</option>
+                                </select>
+                                <span asp-validation-for="Job.SalaryCurrency" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/Recruiter/Dashboard" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Скасувати
+                            </a>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-save"></i> Зберегти як чернетку
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+}

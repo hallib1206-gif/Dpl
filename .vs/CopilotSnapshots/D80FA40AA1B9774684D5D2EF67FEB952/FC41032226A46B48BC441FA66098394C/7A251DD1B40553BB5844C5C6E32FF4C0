@@ -1,0 +1,116 @@
+﻿@page
+@model HireFlow.Pages.JobPostings.IndexModel
+@{
+    ViewData["Title"] = "Вакансії";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Управління вакансіями</h1>
+    <a href="/JobPostings/Create" class="btn btn-primary">+ Створити вакансію</a>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @Model.Message
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get">
+            <div class="row">
+                <div class="col-md-3">
+                    <select name="status" class="form-select" onchange="this.form.submit()">
+                        <option value="">Всі статуси</option>
+                        <option value="Draft" selected="@(Model.FilterStatus == "Draft")">Чернетка</option>
+                        <option value="Active" selected="@(Model.FilterStatus == "Active")">Активні</option>
+                        <option value="OnHold" selected="@(Model.FilterStatus == "OnHold")">Призупинені</option>
+                        <option value="Closed" selected="@(Model.FilterStatus == "Closed")">Закриті</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="search" class="form-control" placeholder="Пошук..." value="@Model.SearchQuery" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-secondary">Фільтрувати</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.JobPostings.Any())
+{
+    <div class="row">
+        @foreach (var job in Model.JobPostings)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">@job.Title</h5>
+                        <span class="badge bg-@(GetStatusBadgeColor(job.Status))">@job.Status</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Відділ:</strong> @job.Department</p>
+                        <p><strong>Локація:</strong> @job.Location</p>
+                        <p><strong>Тип зайнятості:</strong> @job.EmploymentType</p>
+                        <p><strong>Рівень досвіду:</strong> @job.ExperienceLevel</p>
+                        @if (job.SalaryMin.HasValue && job.SalaryMax.HasValue)
+                        {
+                            <p><strong>Зарплата:</strong> @job.SalaryMin - @job.SalaryMax @job.Currency</p>
+                        }
+                        <p><strong>Створено:</strong> @job.CreatedAt.ToString("dd.MM.yyyy")</p>
+                        
+                        @if (job.Skills.Any())
+                        {
+                            <div class="mb-2">
+                                <strong>Навички:</strong><br />
+                                @foreach (var skill in job.Skills.Take(5))
+                                {
+                                    <span class="badge bg-secondary me-1">@skill</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer">
+                        <div class="btn-group" role="group">
+                            <a href="/JobPostings/Details?id=@job.Id" class="btn btn-sm btn-info">Деталі</a>
+                            <a href="/JobPostings/Edit?id=@job.Id" class="btn btn-sm btn-warning">Редагувати</a>
+                            @if (job.Status == HireFlow.Models.JobPostingStatus.Draft)
+                            {
+                                <a href="/JobPostings/Publish?id=@job.Id" class="btn btn-sm btn-success">Опублікувати</a>
+                            }
+                            @if (job.Status == HireFlow.Models.JobPostingStatus.Active)
+                            {
+                                <a href="/JobPostings/Close?id=@job.Id" class="btn btn-sm btn-danger">Закрити</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <p class="mb-0">Вакансій не знайдено. <a href="/JobPostings/Create">Створити першу вакансію</a></p>
+    </div>
+}
+
+@functions {
+    string GetStatusBadgeColor(HireFlow.Models.JobPostingStatus status)
+    {
+        return status switch
+        {
+            HireFlow.Models.JobPostingStatus.Draft => "secondary",
+            HireFlow.Models.JobPostingStatus.Active => "success",
+            HireFlow.Models.JobPostingStatus.OnHold => "warning",
+            HireFlow.Models.JobPostingStatus.Closed => "danger",
+            HireFlow.Models.JobPostingStatus.Cancelled => "dark",
+            _ => "secondary"
+        };
+    }
+}

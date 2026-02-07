@@ -1,0 +1,967 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\JobPostings\\Index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\appsettings.Development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\appsettings.Development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\JobPostingsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Controllers\\JobPostingsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\ApplicationService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Services\\ApplicationService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\JobPostingService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Services\\JobPostingService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\UserService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Services\\UserService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\AuthService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Services\\AuthService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\HireFlow.sln||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:HireFlow.sln||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\HireFlow.csproj||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\HireFlow.csproj||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\BaseEntity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Models\\BaseEntity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\User.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Models\\User.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\JobPosting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Models\\JobPosting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Candidate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Models\\Candidate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Application.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Models\\Application.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Interview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Models\\Interview.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Configuration\\Settings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Configuration\\Settings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Data\\MongoDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Data\\MongoDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\IRepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Repositories\\IRepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\Repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Repositories\\Repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\IRepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Repositories\\IRepositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\Repositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Repositories\\Repositories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\DTOs\\DTOs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\DTOs\\DTOs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\AuthController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Controllers\\AuthController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\CandidatesController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Controllers\\CandidatesController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\ApplicationsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Controllers\\ApplicationsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\InterviewsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Controllers\\InterviewsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\CandidateService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Services\\CandidateService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\InterviewService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Services\\InterviewService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Offer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Models\\Offer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\OfferService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Services\\OfferService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\OffersController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Controllers\\OffersController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\Dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:frontend\\package.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\tsconfig.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:frontend\\tsconfig.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\public\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:frontend\\public\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\types\\index.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:frontend\\src\\types\\index.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\api.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:frontend\\src\\services\\api.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\authService.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:frontend\\src\\services\\authService.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\jobPostingService.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:frontend\\src\\services\\jobPostingService.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Shared\\_Layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Shared\\_Layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\_ViewStart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\_ViewStart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\_ViewImports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\_ViewImports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Account\\Login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Account\\Login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Account\\Register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Account\\Register.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Account\\Logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Dashboard\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Dashboard\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Dashboard\\Index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\Dashboard\\Index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\Pages\\JobPostings\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\wwwroot\\css\\site.css||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\wwwroot\\css\\site.css||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\HireFlow\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\.gitignore",
+              "RelativeDocumentMoniker": ".gitignore",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\.gitignore",
+              "RelativeToolTip": ".gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-02-07T19:33:29.039Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ApplicationsController.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\ApplicationsController.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Controllers\\ApplicationsController.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\ApplicationsController.cs",
+              "RelativeToolTip": "src\\HireFlow\\Controllers\\ApplicationsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:24:40.899Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CandidatesController.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\CandidatesController.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Controllers\\CandidatesController.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\CandidatesController.cs",
+              "RelativeToolTip": "src\\HireFlow\\Controllers\\CandidatesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:24:27.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\appsettings.json",
+              "RelativeDocumentMoniker": "src\\HireFlow\\appsettings.json",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\appsettings.json",
+              "RelativeToolTip": "src\\HireFlow\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-07T19:17:39.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\JobPostings\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml.cs",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\JobPostings\\Index.cshtml.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:31:57.144Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "InterviewsController.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\InterviewsController.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Controllers\\InterviewsController.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\InterviewsController.cs",
+              "RelativeToolTip": "src\\HireFlow\\Controllers\\InterviewsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:24:57.551Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "CandidateService.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\CandidateService.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Services\\CandidateService.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\CandidateService.cs",
+              "RelativeToolTip": "src\\HireFlow\\Services\\CandidateService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:25:04.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-07T19:33:08.377Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "src\\HireFlow\\wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "src\\HireFlow\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-07T19:32:21.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "src\\HireFlow\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "src\\HireFlow\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-07T19:32:07.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\JobPostings\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:31:48.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Dashboard\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Dashboard\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Dashboard\\Index.cshtml.cs",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Dashboard\\Index.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:31:30.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Dashboard\\Index.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:31:18.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Logout.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Logout.cshtml.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Account\\Logout.cshtml.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Logout.cshtml.cs",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Account\\Logout.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:30:59.714Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Register.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Account\\Register.cshtml.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Register.cshtml.cs",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Account\\Register.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:30:56.092Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Register.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:30:46.115Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Account\\Login.cshtml.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Account\\Login.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:30:35.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Account\\Login.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:30:26.695Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Index.cshtml.cs",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Index.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:30:19.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Index.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:30:15.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\_ViewImports.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:30:01.787Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\_ViewStart.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:29:58.624Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "src\\HireFlow\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T19:29:55.488Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "jobPostingService.ts",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\jobPostingService.ts",
+              "RelativeDocumentMoniker": "frontend\\src\\services\\jobPostingService.ts",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\jobPostingService.ts",
+              "RelativeToolTip": "frontend\\src\\services\\jobPostingService.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-07T19:29:16.36Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "authService.ts",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\authService.ts",
+              "RelativeDocumentMoniker": "frontend\\src\\services\\authService.ts",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\authService.ts",
+              "RelativeToolTip": "frontend\\src\\services\\authService.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-07T19:28:10.601Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "api.ts",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\api.ts",
+              "RelativeDocumentMoniker": "frontend\\src\\services\\api.ts",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\services\\api.ts",
+              "RelativeToolTip": "frontend\\src\\services\\api.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-07T19:28:05.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "index.ts",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\types\\index.ts",
+              "RelativeDocumentMoniker": "frontend\\src\\types\\index.ts",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\src\\types\\index.ts",
+              "RelativeToolTip": "frontend\\src\\types\\index.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-02-07T19:27:59.643Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\public\\index.html",
+              "RelativeDocumentMoniker": "frontend\\public\\index.html",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\public\\index.html",
+              "RelativeToolTip": "frontend\\public\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-07T19:27:47.1Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "tsconfig.json",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\tsconfig.json",
+              "RelativeDocumentMoniker": "frontend\\tsconfig.json",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\tsconfig.json",
+              "RelativeToolTip": "frontend\\tsconfig.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-07T19:27:40.928Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "package.json",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\package.json",
+              "RelativeDocumentMoniker": "frontend\\package.json",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\frontend\\package.json",
+              "RelativeToolTip": "frontend\\package.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-07T19:27:35.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "docker-compose.yml",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\docker-compose.yml",
+              "RelativeDocumentMoniker": "docker-compose.yml",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\docker-compose.yml",
+              "RelativeToolTip": "docker-compose.yml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
+              "WhenOpened": "2026-02-07T19:27:27.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\Dockerfile",
+              "RelativeDocumentMoniker": "Dockerfile",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\Dockerfile",
+              "RelativeToolTip": "Dockerfile",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-02-07T19:27:22.394Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Program.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Program.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Program.cs",
+              "RelativeToolTip": "src\\HireFlow\\Program.cs",
+              "ViewState": "AgIAAJYAAAAAAAAAAIBJwJgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:27:17.538Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "OffersController.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\OffersController.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Controllers\\OffersController.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\OffersController.cs",
+              "RelativeToolTip": "src\\HireFlow\\Controllers\\OffersController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:27:03.537Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "OfferService.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\OfferService.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Services\\OfferService.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\OfferService.cs",
+              "RelativeToolTip": "src\\HireFlow\\Services\\OfferService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:26:23.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Offer.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Offer.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Models\\Offer.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Offer.cs",
+              "RelativeToolTip": "src\\HireFlow\\Models\\Offer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:25:25.837Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "InterviewService.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\InterviewService.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Services\\InterviewService.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\InterviewService.cs",
+              "RelativeToolTip": "src\\HireFlow\\Services\\InterviewService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:25:15.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "JobPostingsController.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\JobPostingsController.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Controllers\\JobPostingsController.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\JobPostingsController.cs",
+              "RelativeToolTip": "src\\HireFlow\\Controllers\\JobPostingsController.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAKcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:20:14.815Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ApplicationService.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\ApplicationService.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Services\\ApplicationService.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\ApplicationService.cs",
+              "RelativeToolTip": "src\\HireFlow\\Services\\ApplicationService.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAGMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:19:37.691Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "JobPostingService.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\JobPostingService.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Services\\JobPostingService.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\JobPostingService.cs",
+              "RelativeToolTip": "src\\HireFlow\\Services\\JobPostingService.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:19:28.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "src\\HireFlow\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\appsettings.Development.json",
+              "RelativeToolTip": "src\\HireFlow\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-07T19:17:43.461Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DTOs.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\DTOs\\DTOs.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\DTOs\\DTOs.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\DTOs\\DTOs.cs",
+              "RelativeToolTip": "src\\HireFlow\\DTOs\\DTOs.cs",
+              "ViewState": "AgIAAMkAAAAAAAAAAABRwMwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:19:51.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "src\\HireFlow\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:20:00.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Services\\UserService.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\UserService.cs",
+              "RelativeToolTip": "src\\HireFlow\\Services\\UserService.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAFcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:19:20.609Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "HireFlow.csproj",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\HireFlow.csproj",
+              "RelativeDocumentMoniker": "src\\HireFlow\\HireFlow.csproj",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\HireFlow.csproj",
+              "RelativeToolTip": "src\\HireFlow\\HireFlow.csproj",
+              "ViewState": "AgIAABUAAAAAAAAAAABBwBYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-02-07T19:17:35.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "HireFlow.sln",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\HireFlow.sln",
+              "RelativeDocumentMoniker": "HireFlow.sln",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\HireFlow.sln",
+              "RelativeToolTip": "HireFlow.sln",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002855|",
+              "WhenOpened": "2026-02-07T19:17:29.626Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Services\\AuthService.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Services\\AuthService.cs",
+              "RelativeToolTip": "src\\HireFlow\\Services\\AuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:19:12.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\User.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\User.cs",
+              "RelativeToolTip": "src\\HireFlow\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:17:52.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Repositories.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\Repositories.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Repositories\\Repositories.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\Repositories.cs",
+              "RelativeToolTip": "src\\HireFlow\\Repositories\\Repositories.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAABRwJIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:19:04.33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "IRepositories.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\IRepositories.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Repositories\\IRepositories.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\IRepositories.cs",
+              "RelativeToolTip": "src\\HireFlow\\Repositories\\IRepositories.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAABRwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:52.879Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Repository.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\Repository.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Repositories\\Repository.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\Repository.cs",
+              "RelativeToolTip": "src\\HireFlow\\Repositories\\Repository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:44.427Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "IRepository.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\IRepository.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Repositories\\IRepository.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Repositories\\IRepository.cs",
+              "RelativeToolTip": "src\\HireFlow\\Repositories\\IRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:37.746Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MongoDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Data\\MongoDbContext.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Data\\MongoDbContext.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Data\\MongoDbContext.cs",
+              "RelativeToolTip": "src\\HireFlow\\Data\\MongoDbContext.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAABRwB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:33.645Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Settings.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Configuration\\Settings.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Configuration\\Settings.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Configuration\\Settings.cs",
+              "RelativeToolTip": "src\\HireFlow\\Configuration\\Settings.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:28.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Interview.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Interview.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Models\\Interview.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Interview.cs",
+              "RelativeToolTip": "src\\HireFlow\\Models\\Interview.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:24.473Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Application.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Application.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Models\\Application.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Application.cs",
+              "RelativeToolTip": "src\\HireFlow\\Models\\Application.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:14.873Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Candidate.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Candidate.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Models\\Candidate.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\Candidate.cs",
+              "RelativeToolTip": "src\\HireFlow\\Models\\Candidate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:18:06.006Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "JobPosting.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\JobPosting.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Models\\JobPosting.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\JobPosting.cs",
+              "RelativeToolTip": "src\\HireFlow\\Models\\JobPosting.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:17:59.518Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BaseEntity.cs",
+              "DocumentMoniker": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\BaseEntity.cs",
+              "RelativeDocumentMoniker": "src\\HireFlow\\Models\\BaseEntity.cs",
+              "ToolTip": "C:\\Users\\BASE\\source\\repos\\hallib1206-gif\\Dpl\\src\\HireFlow\\Models\\BaseEntity.cs",
+              "RelativeToolTip": "src\\HireFlow\\Models\\BaseEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T19:17:46.89Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
