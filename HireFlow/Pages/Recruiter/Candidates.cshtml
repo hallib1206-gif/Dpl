@@ -1,0 +1,208 @@
+@page
+@model HireFlow.Pages.Recruiter.CandidatesModel
+@{
+    ViewData["Title"] = "Кандидати";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        <div>
+            <a asp-page="/Recruiter/AddCandidate" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Додати кандидата
+            </a>
+        </div>
+    </div>
+
+    <!-- Фільтри -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label for="searchTerm" class="form-label">Пошук</label>
+                    <input asp-for="SearchTerm" type="text" class="form-control" id="searchTerm" 
+                           placeholder="Ім'я, email, навички...">
+                </div>
+                <div class="col-md-3">
+                    <label for="minExperience" class="form-label">Мінімальний досвід (років)</label>
+                    <input asp-for="MinExperience" type="number" min="0" class="form-control" id="minExperience">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label d-block">&nbsp;</label>
+                    <div class="form-check">
+                        <input asp-for="ShowTalentPoolOnly" class="form-check-input" type="checkbox" id="talentPoolOnly">
+                        <label class="form-check-label" for="talentPoolOnly">
+                            Тільки з Talent Pool
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label d-block">&nbsp;</label>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Шукати
+                    </button>
+                </div>
+            </form>
+            @if (!string.IsNullOrWhiteSpace(Model.SearchTerm) || Model.ShowTalentPoolOnly || Model.MinExperience.HasValue)
+            {
+                <div class="mt-2">
+                    <a asp-page="/Recruiter/Candidates" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-x"></i> Скинути фільтри
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Статистика -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-primary">@Model.Candidates.Count</h3>
+                    <p class="mb-0">Всього кандидатів</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-success">@Model.Candidates.Count(c => c.InTalentPool)</h3>
+                    <p class="mb-0">В Talent Pool</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-info">@Model.Candidates.Count(c => c.CreatedAt >= DateTime.UtcNow.AddDays(-30))</h3>
+                    <p class="mb-0">Нових за місяць</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-warning">@Model.ApplicationCounts.Values.Sum()</h3>
+                    <p class="mb-0">Всього заявок</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Список кандидатів -->
+    @if (Model.Candidates.Any())
+    {
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Знайдено кандидатів: @Model.Candidates.Count</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Ім'я</th>
+                            <th>Email</th>
+                            <th>Досвід</th>
+                            <th>Локація</th>
+                            <th>Навички</th>
+                            <th>Джерело</th>
+                            <th>Заявки</th>
+                            <th>Додано</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var candidate in Model.Candidates)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-page="/Recruiter/ViewCandidate" asp-route-id="@candidate.Id" class="fw-bold">
+                                        @candidate.FullName
+                                    </a>
+                                    @if (candidate.InTalentPool)
+                                    {
+                                        <span class="badge bg-success ms-1" title="В Talent Pool">
+                                            <i class="bi bi-star-fill"></i>
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <a href="mailto:@candidate.Email">@candidate.Email</a>
+                                </td>
+                                <td>@candidate.YearsOfExperience років</td>
+                                <td>@candidate.Location</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(candidate.Skills))
+                                    {
+                                        var skills = candidate.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries).Take(3);
+                                        foreach (var skill in skills)
+                                        {
+                                            <span class="badge bg-primary me-1">@skill.Trim()</span>
+                                        }
+                                        var remaining = candidate.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries).Length - 3;
+                                        @if (remaining > 0)
+                                        {
+                                            <span class="badge bg-secondary">+@remaining</span>
+                                        }
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">@candidate.Source</span>
+                                </td>
+                                <td>
+                                    @{
+                                        var appCount = Model.ApplicationCounts.GetValueOrDefault(candidate.Id, 0);
+                                    }
+                                    @if (appCount > 0)
+                                    {
+                                        <span class="badge bg-primary">@appCount</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">0</span>
+                                    }
+                                </td>
+                                <td>
+                                    <small class="text-muted">@candidate.CreatedAt.ToString("dd.MM.yyyy")</small>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-page="/Recruiter/ViewCandidate" asp-route-id="@candidate.Id" 
+                                           class="btn btn-outline-primary" title="Переглянути">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-page="/Recruiter/CreateApplication" asp-route-candidateId="@candidate.Id" 
+                                           class="btn btn-outline-success" title="Створити заявку">
+                                            <i class="bi bi-plus"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <h5 class="alert-heading">Кандидатів не знайдено</h5>
+            <p class="mb-0">
+                @if (!string.IsNullOrWhiteSpace(Model.SearchTerm) || Model.ShowTalentPoolOnly || Model.MinExperience.HasValue)
+                {
+                    <span>Спробуйте змінити параметри пошуку.</span>
+                }
+                else
+                {
+                    <span>Почніть з <a asp-page="/Recruiter/AddCandidate">додавання першого кандидата</a>.</span>
+                }
+            </p>
+        </div>
+    }
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+}

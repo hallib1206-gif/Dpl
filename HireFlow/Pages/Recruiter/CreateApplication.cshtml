@@ -1,0 +1,241 @@
+@page
+@model HireFlow.Pages.Recruiter.CreateApplicationModel
+@{
+    ViewData["Title"] = "Створити заявку";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="post">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Кандидат</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Candidate != null)
+                        {
+                            <input type="hidden" asp-for="CandidateId" value="@Model.Candidate.Id" />
+                            <div class="mb-3">
+                                <h5>@Model.Candidate.FullName</h5>
+                                <p class="mb-1"><strong>Email:</strong> @Model.Candidate.Email</p>
+                                <p class="mb-1"><strong>Досвід:</strong> @Model.Candidate.YearsOfExperience років</p>
+                                <p class="mb-1"><strong>Локація:</strong> @Model.Candidate.Location</p>
+                                @if (!string.IsNullOrWhiteSpace(Model.Candidate.Skills))
+                                {
+                                    <p class="mb-1"><strong>Навички:</strong></p>
+                                    <div>
+                                        @foreach (var skill in Model.Candidate.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries).Take(10))
+                                        {
+                                            <span class="badge bg-primary me-1">@skill.Trim()</span>
+                                        }
+                                    </div>
+                                }
+                                <a asp-page="/Recruiter/ViewCandidate" asp-route-id="@Model.Candidate.Id" 
+                                   class="btn btn-sm btn-outline-primary mt-2">Переглянути профіль</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <label for="candidateSelect" class="form-label">Оберіть кандидата</label>
+                                <select asp-for="CandidateId" class="form-select" id="candidateSelect" required>
+                                    <option value="">-- Оберіть кандидата --</option>
+                                    @foreach (var candidate in Model.Candidates)
+                                    {
+                                        <option value="@candidate.Value">@candidate.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Вакансія</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Job != null)
+                        {
+                            <input type="hidden" asp-for="JobId" value="@Model.Job.Id" />
+                            <div class="mb-3">
+                                <h5>@Model.Job.Title</h5>
+                                <p class="mb-1"><strong>Відділ:</strong> @Model.Job.Department</p>
+                                <p class="mb-1"><strong>Локація:</strong> @Model.Job.Location</p>
+                                <p class="mb-1"><strong>Зарплата:</strong> 
+                                    @if (Model.Job.SalaryMin.HasValue)
+                                    {
+                                        @($"{Model.Job.SalaryMin:N0} - {Model.Job.SalaryMax:N0} {Model.Job.SalaryCurrency}")
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">не вказано</span>
+                                    }
+                                </p>
+                                <p class="mb-1"><strong>Статус:</strong> <span class="badge bg-success">@Model.Job.Status</span></p>
+                                <a asp-page="/Recruiter/ViewJob" asp-route-id="@Model.Job.Id" 
+                                   class="btn btn-sm btn-outline-primary mt-2">Переглянути вакансію</a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="mb-3">
+                                <label for="jobSelect" class="form-label">Оберіть вакансію</label>
+                                <select asp-for="JobId" class="form-select" id="jobSelect" required>
+                                    <option value="">-- Оберіть вакансію --</option>
+                                    @foreach (var job in Model.Jobs)
+                                    {
+                                        <option value="@job.Value">@job.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.MatchResult != null)
+        {
+            <div class="card mb-4">
+                <div class="card-header @(Model.MatchResult.MatchScore >= 75 ? "bg-success" : Model.MatchResult.MatchScore >= 60 ? "bg-warning" : "bg-secondary") text-white">
+                    <h5 class="mb-0">
+                        ?? Аналіз відповідності: @Model.MatchResult.MatchScore%
+                        <span class="badge bg-light text-dark ms-2">@Model.MatchResult.Recommendation</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Навички, що збігаються:</h6>
+                            @if (Model.MatchResult.MatchingSkills.Any())
+                            {
+                                <div class="mb-3">
+                                    @foreach (var skill in Model.MatchResult.MatchingSkills)
+                                    {
+                                        <span class="badge bg-success me-1 mb-1">? @skill</span>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">Немає збігів</p>
+                            }
+
+                            <div class="mb-2">
+                                @if (Model.MatchResult.ExperienceMatch)
+                                {
+                                    <span class="text-success">? Досвід відповідає вимогам</span>
+                                }
+                                else
+                                {
+                                    <span class="text-warning">? Досвід може не повністю відповідати</span>
+                                }
+                            </div>
+                            <div class="mb-2">
+                                @if (Model.MatchResult.SalaryMatch)
+                                {
+                                    <span class="text-success">? Зарплатні очікування збігаються</span>
+                                }
+                                else
+                                {
+                                    <span class="text-warning">? Зарплатні очікування можуть не збігатися</span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            @if (Model.MatchResult.MissingSkills.Any())
+                            {
+                                <h6>Навички, яких бракує:</h6>
+                                <div class="mb-3">
+                                    @foreach (var skill in Model.MatchResult.MissingSkills.Take(10))
+                                    {
+                                        <span class="badge bg-secondary me-1 mb-1">- @skill</span>
+                                    }
+                                </div>
+                            }
+
+                            <h6>Деталі:</h6>
+                            <p class="small" style="white-space: pre-line;">@Model.MatchResult.MatchDetails</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Додаткова інформація</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label asp-for="Application.CoverLetter" class="form-label">Супровідний лист (опційно)</label>
+                    <textarea asp-for="Application.CoverLetter" class="form-control" rows="4"
+                              placeholder="Мотиваційний лист або коментар від кандидата..."></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Application.RecruiterNotes" class="form-label">Нотатки рекрутера</label>
+                    <textarea asp-for="Application.RecruiterNotes" class="form-control" rows="3"
+                              placeholder="Ваші коментарі та нотатки про кандидата для цієї вакансії..."></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Application.RecruiterRating" class="form-label">Початкова оцінка (1-5)</label>
+                    <select asp-for="Application.RecruiterRating" class="form-select">
+                        <option value="">-- Не оцінювати --</option>
+                        <option value="1">1 - Не підходить</option>
+                        <option value="2">2 - Слабкий кандидат</option>
+                        <option value="3">3 - Середній кандидат</option>
+                        <option value="4">4 - Хороший кандидат</option>
+                        <option value="5">5 - Відмінний кандидат</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mb-4">
+            <a asp-page="/Recruiter/Dashboard" class="btn btn-secondary">Скасувати</a>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-circle"></i> Створити заявку
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-submit when both candidate and job are selected
+        document.getElementById('candidateSelect')?.addEventListener('change', function() {
+            if (this.value && document.getElementById('jobSelect')?.value) {
+                // Reload page with both IDs to calculate match
+                const candidateId = this.value;
+                const jobId = document.getElementById('jobSelect').value;
+                window.location.href = `?candidateId=${candidateId}&jobId=${jobId}`;
+            }
+        });
+
+        document.getElementById('jobSelect')?.addEventListener('change', function() {
+            if (this.value && document.getElementById('candidateSelect')?.value) {
+                // Reload page with both IDs to calculate match
+                const candidateId = document.getElementById('candidateSelect').value;
+                const jobId = this.value;
+                window.location.href = `?candidateId=${candidateId}&jobId=${jobId}`;
+            }
+        });
+    </script>
+}

@@ -5,15 +5,34 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages(options =>
 {
-    // Додаємо додатковий шлях для пошуку Razor Pages
+    // Задаємо кореневу папку для нових Razor Pages
     options.RootDirectory = "/Pages";
 });
 
-// Реєстрація сервісів HireFlow
+// Реєструємо сервіси HireFlow
 builder.Services.AddSingleton<IJobService, JobService>();
 builder.Services.AddSingleton<IUserService, UserService>();
 
+// Реєструємо сервіси для роботи з кандидатами
+builder.Services.AddSingleton<ICandidateService, CandidateService>();
+builder.Services.AddSingleton<IResumeParserService, ResumeParserService>();
+builder.Services.AddSingleton<IJobApplicationService, JobApplicationService>();
+builder.Services.AddSingleton<IJobMatchingService, JobMatchingService>();
+
+// Реєструємо DataSeeder
+builder.Services.AddTransient<DataSeeder>();
+
 var app = builder.Build();
+
+// Ініціалізація тестових даних (тільки в Development)
+if (app.Environment.IsDevelopment())
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var seeder = scope.ServiceProvider.GetRequiredService<DataSeeder>();
+        await seeder.SeedAllDataAsync();
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

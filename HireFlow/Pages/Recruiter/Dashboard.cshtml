@@ -10,86 +10,172 @@
             <h1 class="mb-3">
                 <i class="bi bi-person-badge"></i> Recruiter Dashboard
             </h1>
-            <p class="lead">Вітаємо, @Model.CurrentUser.FullName!</p>
+            <p class="lead">Вітаю, @Model.CurrentUser.FullName!</p>
         </div>
     </div>
 
-    <!-- Метрики -->
+    <!-- Швидкі дії -->
     <div class="row mb-4">
-        <div class="col-md-3">
-            <div class="card bg-primary text-white">
-                <div class="card-body">
-                    <h5 class="card-title">
-                        <i class="bi bi-file-earmark-text"></i> Чернетки
-                    </h5>
-                    <h2 class="mb-0">@Model.DraftCount</h2>
-                    <small>Незавершені вакансії</small>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-3">
-            <div class="card bg-warning text-dark">
-                <div class="card-body">
-                    <h5 class="card-title">
-                        <i class="bi bi-clock-history"></i> На погодженні
-                    </h5>
-                    <h2 class="mb-0">@Model.PendingApprovalCount</h2>
-                    <small>Очікують рішення HM</small>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-3">
-            <div class="card bg-success text-white">
-                <div class="card-body">
-                    <h5 class="card-title">
-                        <i class="bi bi-check-circle"></i> Відкриті
-                    </h5>
-                    <h2 class="mb-0">@Model.OpenJobsCount</h2>
-                    <small>Активний пошук</small>
-                </div>
-            </div>
-        </div>
-        
-        <div class="col-md-3">
-            <div class="card bg-danger text-white">
-                <div class="card-body">
-                    <h5 class="card-title">
-                        <i class="bi bi-exclamation-triangle"></i> На доопрацювання
-                    </h5>
-                    <h2 class="mb-0">@Model.NeedsRevisionCount</h2>
-                    <small>Потребують правок</small>
-                </div>
+        <div class="col-md-12">
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-page="/Recruiter/CreateJob" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle"></i> Створити вакансію
+                </a>
+                <a asp-page="/Recruiter/AddCandidate" class="btn btn-success btn-lg">
+                    <i class="bi bi-person-plus"></i> Додати кандидата
+                </a>
+                <a asp-page="/Recruiter/Candidates" class="btn btn-info btn-lg">
+                    <i class="bi bi-people"></i> Всі кандидати
+                </a>
+                <a asp-page="/Recruiter/CreateApplication" class="btn btn-warning btn-lg text-dark">
+                    <i class="bi bi-file-earmark-plus"></i> Створити заявку
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- Кнопка створення нової вакансії -->
+    <!-- Метрики по вакансіях -->
     <div class="row mb-3">
         <div class="col-md-12">
-            <a href="/Recruiter/CreateJob" class="btn btn-primary btn-lg">
-                <i class="bi bi-plus-circle"></i> Створити нову вакансію
+            <h4><i class="bi bi-briefcase"></i> Вакансії</h4>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <a asp-page="/Recruiter/Dashboard" class="text-decoration-none">
+                <div class="card bg-primary text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-file-earmark-text"></i> Чернетки
+                        </h5>
+                        <h2 class="mb-0">@Model.DraftCount</h2>
+                        <small>Незакінчені вакансії</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-3">
+            <a asp-page="/Recruiter/Dashboard" class="text-decoration-none">
+                <div class="card bg-warning text-dark h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-clock-history"></i> На затвердженні
+                        </h5>
+                        <h2 class="mb-0">@Model.PendingApprovalCount</h2>
+                        <small>Очікують схвалення HM</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-3">
+            <a asp-page="/Recruiter/Dashboard" class="text-decoration-none">
+                <div class="card bg-success text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-check-circle"></i> Відкриті
+                        </h5>
+                        <h2 class="mb-0">@Model.OpenJobsCount</h2>
+                        <small>Активні вакансії</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="col-md-3">
+            <a asp-page="/Recruiter/Dashboard" class="text-decoration-none">
+                <div class="card bg-danger text-white h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-exclamation-triangle"></i> На доопрацювання
+                        </h5>
+                        <h2 class="mb-0">@Model.NeedsRevisionCount</h2>
+                        <small>Потребують правок</small>
+                    </div>
+                </div>
             </a>
         </div>
     </div>
 
-    <!-- Список вакансій -->
+    <!-- Метрики по кандидатах -->
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <h4><i class="bi bi-people"></i> Кандидати</h4>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-primary h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill text-primary" style="font-size: 2rem;"></i>
+                    <h2 class="mb-0 mt-2">@Model.TotalCandidates</h2>
+                    <p class="text-muted mb-2">Всього кандидатів</p>
+                    <a asp-page="/Recruiter/Candidates" class="btn btn-sm btn-outline-primary">Переглянути всіх</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-success h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-plus-fill text-success" style="font-size: 2rem;"></i>
+                    <h2 class="mb-0 mt-2">@Model.NewCandidatesThisMonth</h2>
+                    <p class="text-muted mb-2">Нових за місяць</p>
+                    <a asp-page="/Recruiter/AddCandidate" class="btn btn-sm btn-outline-success">Додати нового</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-warning h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-star-fill text-warning" style="font-size: 2rem;"></i>
+                    <h2 class="mb-0 mt-2">@Model.TalentPoolCount</h2>
+                    <p class="text-muted mb-2">В Talent Pool</p>
+                    <a asp-page="/Recruiter/Candidates" asp-route-ShowTalentPoolOnly="true" class="btn btn-sm btn-outline-warning">Talent Pool</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-info h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-file-earmark-check-fill text-info" style="font-size: 2rem;"></i>
+                    <h2 class="mb-0 mt-2">@Model.TotalApplications</h2>
+                    <p class="text-muted mb-2">Всього заявок</p>
+                    @if (Model.NewApplicationsToday > 0)
+                    {
+                        <span class="badge bg-danger">+@Model.NewApplicationsToday сьогодні</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted small">Нових сьогодні немає</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мої вакансії -->
     <div class="row">
         <div class="col-md-12">
             <div class="card">
-                <div class="card-header">
+                <div class="card-header d-flex justify-content-between align-items-center">
                     <h4 class="mb-0">Мої вакансії</h4>
+                    <a asp-page="/Recruiter/CreateJob" class="btn btn-sm btn-primary">
+                        <i class="bi bi-plus"></i> Створити нову
+                    </a>
                 </div>
                 <div class="card-body">
                     @if (Model.MyJobs.Any())
                     {
                         <div class="table-responsive">
-                            <table class="table table-hover">
+                            <table class="table table-hover mb-0">
                                 <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>Назва посади</th>
+                                        <th>Назва вакансії</th>
                                         <th>Відділ</th>
                                         <th>Hiring Manager</th>
                                         <th>Статус</th>
@@ -105,10 +191,12 @@
                                         <tr>
                                             <td>@job.Id</td>
                                             <td>
-                                                <strong>@job.Title</strong>
+                                                <a asp-page="/Recruiter/ViewJob" asp-route-id="@job.Id" class="fw-bold text-decoration-none">
+                                                    @job.Title
+                                                </a>
                                             </td>
                                             <td>@job.Department</td>
-                                            <td>@job.HiringManager?.FullName</td>
+                                            <td>@(job.HiringManager?.FullName ?? "Не призначено")</td>
                                             <td>
                                                 @switch (job.Status)
                                                 {
@@ -116,7 +204,7 @@
                                                         <span class="badge bg-secondary">Чернетка</span>
                                                         break;
                                                     case JobStatus.PendingApproval:
-                                                        <span class="badge bg-warning text-dark">На погодженні</span>
+                                                        <span class="badge bg-warning text-dark">На затвердженні</span>
                                                         break;
                                                     case JobStatus.Open:
                                                         <span class="badge bg-success">Відкрита</span>
@@ -125,7 +213,7 @@
                                                         <span class="badge bg-danger">Доопрацювання</span>
                                                         break;
                                                     case JobStatus.OnHold:
-                                                        <span class="badge bg-info">Призупинено</span>
+                                                        <span class="badge bg-info">Призупинена</span>
                                                         break;
                                                     case JobStatus.Hired:
                                                         <span class="badge bg-dark">Закрита</span>
@@ -139,33 +227,55 @@
                                                 @switch (job.Priority)
                                                 {
                                                     case JobPriority.Critical:
-                                                        <span class="badge bg-danger">Критична</span>
+                                                        <span class="badge bg-danger">Критичний</span>
                                                         break;
                                                     case JobPriority.High:
-                                                        <span class="badge bg-warning text-dark">Висока</span>
+                                                        <span class="badge bg-warning text-dark">Високий</span>
                                                         break;
                                                     case JobPriority.Medium:
-                                                        <span class="badge bg-info">Середня</span>
+                                                        <span class="badge bg-info">Середній</span>
                                                         break;
                                                     case JobPriority.Low:
-                                                        <span class="badge bg-secondary">Низька</span>
+                                                        <span class="badge bg-secondary">Низький</span>
                                                         break;
                                                 }
                                             </td>
                                             <td>
-                                                <span class="badge bg-primary">@job.ApplicantCount</span>
+                                                @if (job.ApplicantCount > 0)
+                                                {
+                                                    <a asp-page="/Recruiter/CreateApplication" asp-route-jobId="@job.Id" 
+                                                       class="badge bg-primary text-decoration-none" title="Переглянути заявки">
+                                                        @job.ApplicantCount <i class="bi bi-arrow-right"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">0</span>
+                                                }
                                             </td>
-                                            <td>@job.UpdatedAt.ToString("dd.MM.yyyy")</td>
+                                            <td>
+                                                <small class="text-muted">@job.UpdatedAt.ToString("dd.MM.yyyy")</small>
+                                            </td>
                                             <td>
                                                 <div class="btn-group btn-group-sm">
-                                                    <a href="/Recruiter/ViewJob?id=@job.Id" class="btn btn-outline-primary" title="Переглянути">
+                                                    <a asp-page="/Recruiter/ViewJob" asp-route-id="@job.Id" 
+                                                       class="btn btn-outline-primary" title="Переглянути">
                                                         <i class="bi bi-eye"></i>
                                                     </a>
-                                                    
+                                                
                                                     @if (job.Status == JobStatus.Draft || job.Status == JobStatus.NeedsRevision)
                                                     {
-                                                        <a href="/Recruiter/EditJob?id=@job.Id" class="btn btn-outline-secondary" title="Редагувати">
+                                                        <a asp-page="/Recruiter/EditJob" asp-route-id="@job.Id" 
+                                                           class="btn btn-outline-secondary" title="Редагувати">
                                                             <i class="bi bi-pencil"></i>
+                                                        </a>
+                                                    }
+                                                
+                                                    @if (job.Status == JobStatus.Open)
+                                                    {
+                                                        <a asp-page="/Recruiter/CreateApplication" asp-route-jobId="@job.Id"
+                                                           class="btn btn-outline-success" title="Додати кандидата">
+                                                            <i class="bi bi-person-plus"></i>
                                                         </a>
                                                     }
                                                 </div>
@@ -178,8 +288,17 @@
                     }
                     else
                     {
-                        <div class="alert alert-info">
-                            <i class="bi bi-info-circle"></i> У вас поки немає вакансій. Створіть першу вакансію!
+                        <div class="alert alert-info mb-0">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-info-circle fs-3 me-3"></i>
+                                <div>
+                                    <h5 class="alert-heading mb-1">У вас поки немає вакансій</h5>
+                                    <p class="mb-2">Створіть свою першу вакансію, щоб почати підбір кандидатів.</p>
+                                    <a asp-page="/Recruiter/CreateJob" class="btn btn-sm btn-primary">
+                                        <i class="bi bi-plus-circle"></i> Створити вакансію
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     }
                 </div>
@@ -192,19 +311,57 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                    <h5 class="mb-0">Загальна статистика</h5>
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> Загальна статистика</h5>
                 </div>
                 <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <p><strong>Всього вакансій:</strong> @Model.Metrics["TotalJobs"]</p>
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h3 class="text-primary">@Model.Metrics["TotalJobs"]</h3>
+                                <p class="text-muted mb-0">Всього вакансій</p>
+                            </div>
                         </div>
-                        <div class="col-md-4">
-                            <p><strong>Всього кандидатів:</strong> @Model.Metrics["TotalApplicants"]</p>
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h3 class="text-success">@Model.TotalCandidates</h3>
+                                <p class="text-muted mb-0">Всього кандидатів</p>
+                            </div>
                         </div>
-                        <div class="col-md-4">
-                            <p><strong>Закритих вакансій:</strong> @Model.Metrics["ClosedJobs"]</p>
+                        <div class="col-md-3">
+                            <div class="border-end">
+                                <h3 class="text-info">@Model.TotalApplications</h3>
+                                <p class="text-muted mb-0">Всього заявок</p>
+                            </div>
                         </div>
+                        <div class="col-md-3">
+                            <h3 class="text-secondary">@Model.Metrics["ClosedJobs"]</h3>
+                            <p class="text-muted mb-0">Закритих вакансій</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Швидкий доступ -->
+    <div class="row mt-4 mb-4">
+        <div class="col-md-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-lightning-charge"></i> Швидкий доступ</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-page="/Recruiter/Candidates" asp-route-MinExperience="5" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-award"></i> Senior кандидати (5+ років)
+                        </a>
+                        <a asp-page="/Recruiter/Candidates" asp-route-ShowTalentPoolOnly="true" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-star"></i> Talent Pool
+                        </a>
+                        <a asp-page="/Recruiter/CreateJob" class="btn btn-sm btn-outline-success">
+                            <i class="bi bi-plus"></i> Нова вакансія
+                        </a>
+                        <a asp-page="/Recruiter/AddCandidate" class="btn btn-sm btn-outline-info">
+                            <i class="bi bi-person-plus"></i> Новий кандидат
+                        </a>
                     </div>
                 </div>
             </div>
@@ -214,4 +371,16 @@
 
 @section Styles {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .gap-2 {
+            gap: 0.5rem !important;
+        }
+    </style>
 }

@@ -1,0 +1,336 @@
+@page
+@using HireFlow.Models
+@model HireFlow.Pages.Recruiter.ViewCandidateModel
+@{
+    ViewData["Title"] = $"{Model.Candidate.FullName} - Профіль кандидата";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@Model.Candidate.FullName</h1>
+        <div>
+            <a asp-page="/Recruiter/EditCandidate" asp-route-id="@Model.Candidate.Id" 
+               class="btn btn-outline-primary">
+                <i class="bi bi-pencil"></i> Редагувати
+            </a>
+            @if (!Model.Candidate.InTalentPool)
+            {
+                <form method="post" asp-page-handler="AddToTalentPool" asp-route-id="@Model.Candidate.Id" class="d-inline">
+                    <button type="submit" class="btn btn-outline-success">
+                        <i class="bi bi-star"></i> Додати в Talent Pool
+                    </button>
+                </form>
+            }
+            else
+            {
+                <span class="badge bg-success">В Talent Pool</span>
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Ліва колонка - Основна інформація -->
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Основна інформація</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Email:</div>
+                        <div class="col-sm-8">
+                            <a href="mailto:@Model.Candidate.Email">@Model.Candidate.Email</a>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Телефон:</div>
+                        <div class="col-sm-8">
+                            @if (!string.IsNullOrWhiteSpace(Model.Candidate.Phone))
+                            {
+                                <a href="tel:@Model.Candidate.Phone">@Model.Candidate.Phone</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">не вказано</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">LinkedIn:</div>
+                        <div class="col-sm-8">
+                            @if (!string.IsNullOrWhiteSpace(Model.Candidate.LinkedInUrl))
+                            {
+                                <a href="@Model.Candidate.LinkedInUrl" target="_blank">Профіль LinkedIn</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">не вказано</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Поточна позиція:</div>
+                        <div class="col-sm-8">
+                            @Model.Candidate.CurrentPosition
+                            @if (!string.IsNullOrWhiteSpace(Model.Candidate.CurrentCompany))
+                            {
+                                <span> в @Model.Candidate.CurrentCompany</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Досвід:</div>
+                        <div class="col-sm-8">@Model.Candidate.YearsOfExperience років</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Локація:</div>
+                        <div class="col-sm-8">@Model.Candidate.Location</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Очікувана зарплата:</div>
+                        <div class="col-sm-8">
+                            @if (Model.Candidate.ExpectedSalary.HasValue)
+                            {
+                                @Model.Candidate.ExpectedSalary.Value.ToString("N0") @Model.Candidate.SalaryCurrency
+                            }
+                            else
+                            {
+                                <span class="text-muted">не вказано</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Джерело:</div>
+                        <div class="col-sm-8">
+                            <span class="badge bg-info">@Model.Candidate.Source</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Навички</h5>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrWhiteSpace(Model.Candidate.Skills))
+                    {
+                        var skills = Model.Candidate.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                        foreach (var skill in skills)
+                        {
+                            <span class="badge bg-primary me-1 mb-1">@skill.Trim()</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">Навички не вказані</span>
+                    }
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Candidate.Tags))
+            {
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Теги</h5>
+                    </div>
+                    <div class="card-body">
+                        @{
+                            var tags = Model.Candidate.Tags.Split(',', StringSplitOptions.RemoveEmptyEntries);
+                            foreach (var tag in tags)
+                            {
+                                <span class="badge bg-secondary me-1 mb-1">@tag.Trim()</span>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.Candidate.Notes))
+            {
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Нотатки</h5>
+                    </div>
+                    <div class="card-body">
+                        <p style="white-space: pre-wrap;">@Model.Candidate.Notes</p>
+                    </div>
+                </div>
+            }
+
+            <!-- Заявки кандидата -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Заявки на вакансії (@Model.Applications.Count)</h5>
+                    <a asp-page="/Recruiter/CreateApplication" asp-route-candidateId="@Model.Candidate.Id" 
+                       class="btn btn-sm btn-primary">
+                        <i class="bi bi-plus"></i> Створити заявку
+                    </a>
+                </div>
+                <div class="card-body">
+                    @if (Model.Applications.Any())
+                    {
+                        <div class="list-group">
+                            @foreach (var app in Model.Applications)
+                            {
+                                var job = Model.JobsCache.GetValueOrDefault(app.JobId);
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">
+                                                @if (job != null)
+                                                {
+                                                    <a asp-page="/Recruiter/ViewJob" asp-route-id="@job.Id">@job.Title</a>
+                                                }
+                                                else
+                                                {
+                                                    <span>Вакансія ID: @app.JobId</span>
+                                                }
+                                            </h6>
+                                            <p class="mb-1 small text-muted">
+                                                Подано: @app.AppliedAt.ToString("dd.MM.yyyy HH:mm")
+                                            </p>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge @GetStatusBadgeClass(app.Status)">
+                                                @GetStatusText(app.Status)
+                                            </span>
+                                            @if (app.MatchScore.HasValue)
+                                            {
+                                                <br />
+                                                <small class="text-muted">Match: @app.MatchScore%</small>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Кандидат ще не подавав заявок на вакансії</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Права колонка - Рекомендації -->
+        <div class="col-md-4">
+            @if (!string.IsNullOrWhiteSpace(Model.Candidate.ResumeFilePath))
+            {
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Резюме</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2">
+                            <strong>Файл:</strong> @Model.Candidate.ResumeFileName
+                        </p>
+                        <a href="@Model.Candidate.ResumeFilePath" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-download"></i> Завантажити
+                        </a>
+                    </div>
+                </div>
+            }
+
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">? Рекомендовані вакансії</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecommendedJobs.Any())
+                    {
+                        foreach (var match in Model.RecommendedJobs.Take(5))
+                        {
+                            <div class="border-bottom pb-3 mb-3">
+                                <h6 class="mb-1">
+                                    <a asp-page="/Recruiter/ViewJob" asp-route-id="@match.Job.Id">
+                                        @match.Job.Title
+                                    </a>
+                                </h6>
+                                <div class="mb-2">
+                                    <span class="badge @(match.MatchScore >= 90 ? "bg-success" : match.MatchScore >= 75 ? "bg-primary" : "bg-info")">
+                                        @match.MatchScore% збіг
+                                    </span>
+                                </div>
+                                <p class="small text-muted mb-2">
+                                    @match.Job.Department • @match.Job.Location
+                                </p>
+                                <p class="small mb-2">
+                                    <strong>@match.Recommendation</strong>
+                                </p>
+                                <a asp-page="/Recruiter/CreateApplication" 
+                                   asp-route-candidateId="@Model.Candidate.Id" 
+                                   asp-route-jobId="@match.Job.Id"
+                                   class="btn btn-sm btn-success">
+                                    Створити заявку
+                                </a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Немає підходящих відкритих вакансій</p>
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Метадані</h5>
+                </div>
+                <div class="card-body">
+                    <p class="small mb-1">
+                        <strong>ID:</strong> @Model.Candidate.Id
+                    </p>
+                    <p class="small mb-1">
+                        <strong>Додано:</strong> @Model.Candidate.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                    </p>
+                    <p class="small mb-0">
+                        <strong>Оновлено:</strong> @Model.Candidate.UpdatedAt.ToString("dd.MM.yyyy HH:mm")
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    private string GetStatusBadgeClass(ApplicationStatus status)
+    {
+        return status switch
+        {
+            ApplicationStatus.New => "bg-secondary",
+            ApplicationStatus.Reviewed => "bg-info",
+            ApplicationStatus.Screening => "bg-primary",
+            ApplicationStatus.Interview => "bg-primary",
+            ApplicationStatus.TechnicalTest => "bg-warning",
+            ApplicationStatus.PendingDecision => "bg-warning",
+            ApplicationStatus.Offered => "bg-success",
+            ApplicationStatus.OfferAccepted => "bg-success",
+            ApplicationStatus.Hired => "bg-success",
+            ApplicationStatus.Rejected => "bg-danger",
+            ApplicationStatus.Withdrawn => "bg-secondary",
+            _ => "bg-secondary"
+        };
+    }
+
+    private string GetStatusText(ApplicationStatus status)
+    {
+        return status switch
+        {
+            ApplicationStatus.New => "Нова",
+            ApplicationStatus.Reviewed => "Переглянута",
+            ApplicationStatus.Screening => "Скринінг",
+            ApplicationStatus.Interview => "Інтерв'ю",
+            ApplicationStatus.TechnicalTest => "Тех. тест",
+            ApplicationStatus.PendingDecision => "Очікується рішення",
+            ApplicationStatus.Offered => "Офер",
+            ApplicationStatus.OfferAccepted => "Офер прийнято",
+            ApplicationStatus.Hired => "Найнято",
+            ApplicationStatus.Rejected => "Відхилено",
+            ApplicationStatus.Withdrawn => "Відмовився",
+            _ => status.ToString()
+        };
+    }
+}

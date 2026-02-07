@@ -1,0 +1,274 @@
+@page
+@using HireFlow.Models
+@model HireFlow.Pages.Recruiter.AddCandidateModel
+@{
+    ViewData["Title"] = "Додати кандидата";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model.DuplicateCheck != null && Model.DuplicateCheck.HasDuplicates)
+    {
+        <div class="alert alert-warning">
+            <h4 class="alert-heading">?? Знайдено можливі дубліти!</h4>
+            <p>Перед додаванням нового кандидата, перевірте існуючі профілі:</p>
+            
+            @foreach (var duplicate in Model.DuplicateCheck.PossibleDuplicates)
+            {
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            @duplicate.Candidate.FullName
+                            @if (duplicate.IsExactMatch)
+                            {
+                                <span class="badge bg-danger">100% збіг</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">@duplicate.SimilarityScore% схожість</span>
+                            }
+                        </h5>
+                        <p class="card-text">
+                            <strong>Email:</strong> @duplicate.Candidate.Email<br />
+                            <strong>Телефон:</strong> @(duplicate.Candidate.Phone ?? "не вказано")<br />
+                            <strong>Причина:</strong> @duplicate.MatchReason<br />
+                            <strong>Додано:</strong> @duplicate.Candidate.CreatedAt.ToString("dd.MM.yyyy")
+                        </p>
+                        <div class="btn-group">
+                            <a asp-page="/Recruiter/ViewCandidate" asp-route-id="@duplicate.Candidate.Id" 
+                               class="btn btn-sm btn-primary">Переглянути</a>
+                            <form method="post" asp-page-handler="MergeDuplicates" class="d-inline">
+                                <input type="hidden" name="primaryId" value="@duplicate.Candidate.Id" />
+                                <input type="hidden" name="duplicateId" value="0" />
+                                <button type="submit" class="btn btn-sm btn-warning">Об'єднати профілі</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+            <hr />
+        </div>
+    }
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="row">
+            <!-- Ліва колонка -->
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Основна інформація</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="Candidate.FirstName" class="form-label"></label>
+                            <input asp-for="Candidate.FirstName" class="form-control" required />
+                            <span asp-validation-for="Candidate.FirstName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.LastName" class="form-label"></label>
+                            <input asp-for="Candidate.LastName" class="form-control" required />
+                            <span asp-validation-for="Candidate.LastName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.Email" class="form-label"></label>
+                            <input asp-for="Candidate.Email" type="email" class="form-control" required />
+                            <span asp-validation-for="Candidate.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.Phone" class="form-label"></label>
+                            <input asp-for="Candidate.Phone" type="tel" class="form-control" />
+                            <span asp-validation-for="Candidate.Phone" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.LinkedInUrl" class="form-label"></label>
+                            <input asp-for="Candidate.LinkedInUrl" type="url" class="form-control" 
+                                   placeholder="https://linkedin.com/in/username" />
+                            <span asp-validation-for="Candidate.LinkedInUrl" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Досвід та навички</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="Candidate.CurrentPosition" class="form-label"></label>
+                            <input asp-for="Candidate.CurrentPosition" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.CurrentCompany" class="form-label"></label>
+                            <input asp-for="Candidate.CurrentCompany" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.YearsOfExperience" class="form-label"></label>
+                            <input asp-for="Candidate.YearsOfExperience" type="number" min="0" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.Skills" class="form-label"></label>
+                            <textarea asp-for="Candidate.Skills" class="form-control" rows="3" 
+                                      placeholder="C#, .NET, Azure, SQL Server, React..."></textarea>
+                            <small class="form-text text-muted">Перелічіть навички через кому</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.Location" class="form-label"></label>
+                            <input asp-for="Candidate.Location" class="form-control" placeholder="Kyiv, Ukraine" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Права колонка -->
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Резюме</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="resumeFile" class="form-label">Завантажити резюме</label>
+                            <input asp-for="ResumeFile" class="form-control" type="file" 
+                                   accept=".pdf,.docx,.doc,.txt" />
+                            <small class="form-text text-muted">Підтримуються формати: PDF, DOCX, TXT</small>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="ParseResume" class="form-check-input" type="checkbox" checked />
+                            <label asp-for="ParseResume" class="form-check-label">
+                                Автоматично парсити резюме (тільки для TXT)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Додаткова інформація</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label asp-for="Candidate.ExpectedSalary" class="form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="Candidate.ExpectedSalary" type="number" class="form-control" />
+                                <select asp-for="Candidate.SalaryCurrency" class="form-select" style="max-width: 100px;">
+                                    <option value="UAH">UAH</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.Source" class="form-label"></label>
+                            <select asp-for="Candidate.Source" class="form-select">
+                                <option value="@CandidateSource.Website">Веб-сайт</option>
+                                <option value="@CandidateSource.Email">Email</option>
+                                <option value="@CandidateSource.LinkedIn">LinkedIn</option>
+                                <option value="@CandidateSource.Referral">Рекомендація</option>
+                                <option value="@CandidateSource.Manual">Ручне додавання</option>
+                                <option value="@CandidateSource.JobBoard">Job Board</option>
+                                <option value="@CandidateSource.Other">Інше</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.Tags" class="form-label"></label>
+                            <input asp-for="Candidate.Tags" class="form-control" 
+                                   placeholder="Senior, .NET, Backend, Remote..." />
+                            <small class="form-text text-muted">Теги для пошуку та фільтрації</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Candidate.Notes" class="form-label"></label>
+                            <textarea asp-for="Candidate.Notes" class="form-control" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-check">
+                            <input asp-for="Candidate.InTalentPool" class="form-check-input" type="checkbox" />
+                            <label asp-for="Candidate.InTalentPool" class="form-check-label">
+                                Додати в Talent Pool
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mb-4">
+            <a asp-page="/Recruiter/Dashboard" class="btn btn-secondary">Скасувати</a>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-circle"></i> Зберегти кандидата
+            </button>
+        </div>
+    </form>
+
+    @if (Model.RecommendedJobs != null && Model.RecommendedJobs.Any())
+    {
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">? Рекомендовані вакансії для цього кандидата</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @foreach (var match in Model.RecommendedJobs)
+                    {
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">@match.Job.Title</h5>
+                                    <div class="mb-2">
+                                        <span class="badge @(match.MatchScore >= 90 ? "bg-success" : match.MatchScore >= 75 ? "bg-primary" : "bg-info")">
+                                            @match.MatchScore% збіг
+                                        </span>
+                                        <span class="badge bg-secondary">@match.Recommendation</span>
+                                    </div>
+                                    <p class="card-text small">
+                                        <strong>Відділ:</strong> @match.Job.Department<br />
+                                        <strong>Локація:</strong> @match.Job.Location
+                                    </p>
+                                    <div class="small text-muted mb-2">
+                                        @match.MatchDetails.Replace("\n", "<br />")
+                                    </div>
+                                    <a asp-page="/Recruiter/CreateApplication" 
+                                       asp-route-candidateId="@Model.Candidate.Id" 
+                                       asp-route-jobId="@match.Job.Id"
+                                       class="btn btn-sm btn-primary">Створити заявку</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

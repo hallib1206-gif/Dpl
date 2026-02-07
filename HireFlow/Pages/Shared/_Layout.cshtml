@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,39 +7,149 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/HireFlow.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">HireFlow</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand fw-bold" asp-page="/Index">
+                    <i class="bi bi-briefcase-fill"></i> HireFlow
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link" asp-page="/Index">
+                                <i class="bi bi-house"></i> Головна
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                        
+                        <!-- Recruiter Menu -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="recruiterDropdown" 
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-badge"></i> Recruiter
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="recruiterDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-page="/Recruiter/Dashboard">
+                                        <i class="bi bi-speedometer2"></i> Dashboard
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <h6 class="dropdown-header">Вакансії</h6>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-page="/Recruiter/CreateJob">
+                                        <i class="bi bi-plus-circle"></i> Створити вакансію
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <h6 class="dropdown-header">Кандидати</h6>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-page="/Recruiter/Candidates">
+                                        <i class="bi bi-people"></i> Всі кандидати
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-page="/Recruiter/AddCandidate">
+                                        <i class="bi bi-person-plus"></i> Додати кандидата
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-page="/Recruiter/Candidates" asp-route-ShowTalentPoolOnly="true">
+                                        <i class="bi bi-star"></i> Talent Pool
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" asp-page="/Recruiter/CreateApplication">
+                                        <i class="bi bi-file-earmark-plus"></i> Створити заявку
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Hiring Manager Menu -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="hmDropdown" 
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-check"></i> Hiring Manager
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="hmDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-page="/HiringManager/Dashboard">
+                                        <i class="bi bi-speedometer2"></i> Dashboard
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-page="/HiringManager/Approvals">
+                                        <i class="bi bi-clock-history"></i> Затвердження
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <!-- User Menu -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" 
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i> Користувач
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-person"></i> Профіль
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-gear"></i> Налаштування
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <i class="bi bi-box-arrow-right"></i> Вийти
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
+    
+    <div class="container-fluid px-4">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="border-top footer text-muted mt-5">
         <div class="container">
-            &copy; 2026 - HireFlow - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            <div class="row py-3">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 - HireFlow - Система управління рекрутингом</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a asp-page="/Privacy" class="text-decoration-none me-3">Privacy</a>
+                    <a href="https://github.com/hallib1206-gif/Dpl" target="_blank" class="text-decoration-none">
+                        <i class="bi bi-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 
